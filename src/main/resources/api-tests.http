@@ -1,0 +1,78 @@
+### Get all cabins
+GET http://localhost:8080/api/cabins
+Authorization: Basic user user123123
+Accept: application/json
+
+###
+
+### Get all bookings - unauthorized (yields error 403 Forbidden)
+GET http://localhost:8080/api/bookings
+Authorization: Basic user user123
+Accept: application/json
+
+### Get all bookings - authorized
+GET http://localhost:8080/api/bookings
+Authorization: Basic admin admin123
+Accept: application/json
+
+###
+
+### Book an invalid cabin that does not exist (yields error 404 Not found)
+POST http://localhost:8080/api/bookings
+Authorization: Basic admin admin123
+Content-Type: application/json
+
+{
+  "guestName": "Mumintrollet",
+  "email": "mumin@muminvalley.se",
+  "cabinId": 123,
+  "fromDate": "2026-08-01",
+  "toDate": "2026-08-07",
+  "guestComment": "Vi vill njuta av lugna dagar vid vattnet och små magiska upptåg!",
+  "numberOfGuests": 5
+}
+
+### Book a valid, existing cabin
+POST http://localhost:8080/api/bookings
+Authorization: Basic admin admin123
+Content-Type: application/json
+
+{
+  "guestName": "Emil i Lönneberga",
+  "email": "emil@katthult.se",
+  "cabinId": 2,
+  "fromDate": "2026-06-15",
+  "toDate": "2026-06-20",
+  "guestComment": "Vi ser fram emot små hyss och härliga sommaräventyr på stugan!",
+  "numberOfGuests": 3
+}
+
+### Book a conflicting cabin
+POST http://localhost:8080/api/bookings
+Authorization: Basic user user123
+Content-Type: application/json
+
+{
+  "guestName": "Ronja Rövardotter",
+  "email": "ronja@skogen.se",
+  "cabinId": 1,
+  "fromDate": "2026-07-04",
+  "toDate": "2026-07-15",
+  "guestComment": "Vi längtar efter skogsäventyr och picknick vid bäcken!",
+  "numberOfGuests": 4
+}
+
+### Resolve to a non-conflicting cabin
+POST http://localhost:8080/api/bookings
+Authorization: Basic user user123
+Content-Type: application/json
+
+{
+  "guestName": "Ronja Rövardotter",
+  "email": "ronja@skogen.se",
+  "cabinId": 1,
+  "fromDate": "2026-07-08",
+  "toDate": "2026-07-19",
+  "guestComment": "Vi längtar efter skogsäventyr och picknick vid bäcken!",
+  "numberOfGuests": 4
+}
