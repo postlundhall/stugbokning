@@ -49,7 +49,7 @@ public class DataInitializer {
                 var pippiStugan = cabinRepo.save(Cabin.builder()
                         .name("Pippis stuga")
                         .description("Färgglad stuga med stora äventyrshörn och plats för alla vänner och husdjur." +
-                                "Håll utkik efter Herr Nilsson och Lilla gubben\"")
+                                " Håll utkik efter Herr Nilsson och Lilla gubben\"")
                         .dailyPrice(new BigDecimal("1990.00"))
                         .guestCapacity(6)
                         .bedroomCount(3)
